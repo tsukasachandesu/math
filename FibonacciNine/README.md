@@ -19,6 +19,8 @@ $$
 | [近似の下界](near.md) | $[\mathbb Q(\alpha):\mathbb Q]\le3$ で $\lvert S-\alpha\rvert\gg M(\alpha)^{-106.31}$。二次以下は指数 $9.684$、$\sqrt5\in\mathbb Q(\alpha)$ の四次は $27.9$ | 紙上の証明。離散凸性と数値不等式の一部を Lean で検証 |
 | [次数を分けたパデ近似](rectangular.md) | 隣接行列式と共通分母の漸近式。部分和を二つ引くと初出添字 $2\bmod4$ の素因数の寄与が落ちる | 紙上の証明と有限例の検算 |
 | [第8稿の双対格子との比較](comparison.md) | 分離に成功すると、全ての十分大きな高さで二変数の強い三次近似が必要 | 第8稿の (D1), (W7) を使う紙上の帰結 |
+| [三次補正の必要条件](obstruction.md) | 短い解で目標を残すには、基本変数と補助変数が一緒に現れる三次項が必要 | 紙上の証明。[定数の比較](ObstructionConstants.lean) を Lean で検証 |
+| [全格子の二階微分](full_lattice.md) | 全補正を許しても、一部の三階微分は原点で高い次数まで消える | 紙上の証明。[二つの下界の反復](FullLatticeConstants.lean) を Lean で検証 |
 
 $M(\alpha)$ は原始最小多項式のマハラー測度である。近似下界の証明では支配項が切り替わるところで行番号を 2 だけ動かし、二通りのうち少なくとも一方で相殺を避ける。
 
@@ -62,15 +64,19 @@ Lean は [4.34.1](../lean/lean-toolchain)、Mathlib は [リポジトリの指�
 python3 FibonacciNine/check_orbit.py
 python3 FibonacciNine/check_near.py
 python3 FibonacciNine/check_rectangular.py
+python3 FibonacciNine/check_obstruction.py
+python3 FibonacciNine/check_full_lattice.py
 cd lean
 lake env python3 ../FibonacciNine/verify_lean.py
 ~~~
 
 同じ版の Mathlib 単体のチェックアウトからも、`lake env python3 /path/to/math/FibonacciNine/verify_lean.py` で検証できる。
-この方法で [verify_lean.py](verify_lean.py) を実行し、25 ファイルを一時ディレクトリにコンパイルした。
-警告をエラーとし、68 件の公理依存の出力について `propext`, `Classical.choice`, `Quot.sound` 以外がないことを確認した。
+この方法で [verify_lean.py](verify_lean.py) を実行し、27 ファイルを一時ディレクトリにコンパイルした。
+警告をエラーとし、81 件の公理依存の出力について `propext`, `Classical.choice`, `Quot.sound` 以外がないことを確認した。
 
-Python の三つの検算は標準ライブラリだけを使う。
+Python の五つの検算は標準ライブラリだけを使う。
 [一周期の例](check_orbit.py) には $p=e=7$ とした二例と、通常の値の還元だけでは見えない第 7 差分の例を含めた。
 [配置の検算](check_near.py) は 53,582 個の配置を、[パデ近似の検算](check_rectangular.py) は 1,378 組の次数と 37,513 件の局所条件などを確かめる。
+[三次補正の検算](check_obstruction.py) は 558 個の素数で基本級数の比 8,928 件と補助級数の係数 138,384 件を法素数冪で比較する。
+[全格子の検算](check_full_lattice.py) は 128 個の方向と補助変数の方向が張る空間の次元の変化を調べる。
 これらの有限計算から漸近的な存在条件は導いていない。
