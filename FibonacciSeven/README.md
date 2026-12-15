@@ -2,9 +2,20 @@
 
 2026年12月15日　[第6稿](../FibonacciSix.pdf) の続稿・研究ノート（未査読）
 
-**全項の逆数和 $S=\sum_{j\ge1}1/F_j$ の超越性、および $\inf_e\lambda_e=0$ は未証明である。** 今回は、原点で要求される 5 進非消滅を示し、次数とともに相殺の条件を増やせる補助多項式を構成した。小さい高さを持つ全解に共通する長い零点軌道の排除は残る。本稿は紙上の証明と有限計算からなり、Lean による形式検証は行っていない。
+**全項の逆数和 $S=\sum_{j\ge1}1/F_j$ の超越性および $\gamma=\inf_e\lambda_e=0$ は未証明である。** $\gamma>0$ の場合に必要な共通零点の位置と長さを絞った。上位係数に関する仮定を外し、両方向の移動を可能にした。別の構成から $\gamma<1.260582$ を得た。三次以下の代数的数による近似にも一様な下界を与える。以下は紙上の証明で、5 進付値に関する一部の補題を Lean で検証した。
 
-## 到達点
+## 今回の結果
+
+| 問題 | 結果 | 証明 |
+|---|---|---|
+| 共通零点の位置 | $\gamma>0$ なら必ず $5\mid g(1)$。射影次数だけが大きい場合を排除 | [gauss_orbit.md](gauss_orbit.md) |
+| 共通軌道の長さ | $T$ に依存しない $c_\gamma>0$ で $N\ge2\lfloor c_\gamma W/e\rfloor+1$。無限遠の局所環、代数性から必要になる共通因子も評価 | [orbit_length.md](orbit_length.md) |
+| 高さの上界 | フィボナッチ数の階乗と最小公倍数の増分を使い、$\gamma<1.260582$ | [dyson_refinement.md](dyson_refinement.md) |
+| 三次以下の近似 | 次数が高々 3 の代数的数 $\alpha$ とそのマハラー測度 $M(\alpha)$ に対して $\lvert S-\alpha\rvert\gg M(\alpha)^{-108}$ | [cubic.md](cubic.md) |
+| 関数と特殊値 | $f(z),f(-z)$ とそれらの導関数の代数的独立性、指定された論文と Lean 命題の仮定を確認 | [comparison.md](comparison.md) |
+| Lean 4.34.1 | フィボナッチ数とその階乗の 5 進付値、中央項の一意性と単元判定 | [DysonDigits.lean](DysonDigits.lean) |
+
+## 前提とする第7稿の結果
 
 | 問題 | 結果 | 証明 |
 |---|---|---|
@@ -36,27 +47,32 @@ $$
 
 この下限は実は極限である。$r$ を固定し $E=kr+s,\ k\ge1,\ 0\le s<r$ とする。$\lambda_r$ の下極限を実現する列の $k$ 乗を、次数上限 $(kn,E)$ で使える。$P(1,Y)$ の法 5 の像は積で非零のまま、零位数は $k(2n+1)$ 以上である。また $H(P^k)\le((r+1)(n+1)H(P))^k$ なので $\lambda_E\le E\lambda_r/(kr)$ となる。先に $E\to\infty$ とし、次に $r$ について下限を取れば $\limsup_E\lambda_E\le\gamma$ となる。
 
+## 残る零点軌道
+
+$T$ を十分大きく固定し、次に $e$ を十分大きく固定してから $W$ を大きくする。[bridge.md](bridge.md) の (1) の集合を $\mathcal P$ とし、$t=\phi^{-1},\ q=-t^2$ とする。$T_0(x)=0$ とし、$T_{i+1}(x)-T_i(x)=\sqrt5\,tq^i x/(1-tq^i x)$ と置く。
+
+$\gamma>0$ なら $c_\gamma=\min(1/32,\gamma/4)$ として、$|x-1|_5<1$ となる点 $(x,\beta)$ が各 $W$ に対し存在し、**全ての** $P\in\mathcal P$ が
+
+$$
+ (q^i x,\beta-T_i(x)),\qquad |i|\le\lfloor c_\gamma W/e\rfloor
+$$
+
+でそれぞれ重複度 $p=\lfloor(e+1)\exp(-T)\rfloor$ 以上の零点を持つ。$\beta=\infty$ も含む。従来の $M=\lfloor W/(40Te)\rfloor$ については、$2M+1$ 点に制限すると、有限の $\beta$ がない場合に無限遠の局所環が満たすべき条件をさらに強くできる。[証明と量化の順序](orbit_length.md) を参照されたい。
+
+超越性を直接調べるときは、[同稿の命題 4](orbit_length.md) により、$S$ が次数 $D$ 以下の代数的数ならば $(1,S)$ を通る共通軌道が必要である。この場合は $W$ を変えても同じ最小多項式の $p$ 乗が各移動後の特殊化を割る。こうした共通因子を全ての有限次数で排除する証明は得ていない。
+
 ## 高次の構成が与える値
 
-$\kappa=3/\pi^2$ として、今回の結果は
+$\kappa=3/\pi^2$ とする。[dyson.md](dyson.md) の対称な積は、距離が $s$ 未満の二つの展開次数がある項を消す。このときの分母とトレースを固定した具体的な族では、極限値の下限は $1+\kappa-(1/2-\kappa)^2/(4(7/12+\kappa/3))=1.289930820399\ldots$ であった。
+
+[新しい重み](dyson_refinement.md) では、一次式にフィボナッチ数の階乗を掛けた後、共通因子を取り除く。法 5 で残る項を一つにするため、中心の添字を $2\cdot5^{b+c}-1$ に変更した。同稿の (2) の関数 $B$ によって
 
 $$
  0\le\gamma=\lim_{e\to\infty}\lambda_e
- \le 1+\kappa-\frac{(1/2-\kappa)^2}{4(7/12+\kappa/3)}
- =1.289930820399\ldots
+ \le B(287776/10^6)<1.260582
 $$
 
-である。第6稿第4章から得る極限の上界は $1+\kappa-0.0012=1.302763550927\ldots$ だった。今回の構成では $e$ 個の添字の全ての対に積因子を置く。距離が $s$ 未満の二つの展開次数があればその項が消え、有限和の添字を小さい順に並べると $0,s,\ldots,(e-1)s$ 以上となる。一方で共役側の最大項は同符号で残る。このため、今回の分母とトレースを採用した族では右辺がそのまま極限値の下限になる。これを $\gamma$ の下界と解釈することはできない。
-
-## 残る零点軌道
-
-$T$ を大きく固定し、$e$ を十分大きく固定してから $W$ を大きくする。[bridge.md](bridge.md) の (1) の全解に対し、$\gamma>0$ ならば少なくとも
-
-$$
- 1+\left\lfloor W/(40Te)\right\rfloor
-$$
-
-個の連続する共通零点があり、各点での重複度は $\lfloor(e+1)\exp(-T)\rfloor$ 以上となる。原点上の枝だけを理由にこの結論を免れる場合はなくなった。上位係数が同稿 (9) の整除性を一つでも破れば、$|z-1|_5<1$ にある共通軌道が必要となる。この軌道の排除が未解決である。零点数の上界が $W$ に比例するだけでは、上の必要条件と両立する。
+となる。この上界は $\gamma$ が正である可能性を残す。
 
 ## 検算方法
 
@@ -69,11 +85,25 @@ python3 check_origin.py
 python3 check_dyson.py
 python3 check_lower.py
 python3 check_orbit_count.py
+python3 check_gauss_orbit.py
+python3 check_dyson_refinement.py
+python3 check_cubic.py
 ```
 
 - [check_origin.py](check_origin.py) は有理数行列で 5 例を検算する。同じ長さ 47 の条件でも次数上限 $(10,7)$ では単項式還元が存在せず、$(15,5)$ では $z^{15}$ を得る例を含む。一様定理は十分大きい $W$ に対する主張である。
 - [check_dyson.py](check_dyson.py) は $2\le e\le5$ の 5 例、合計 115 組の相殺条件、整係数性、法 5 の単元、初めて非零となる係数を検査する。$e=5,s=1,m=25$ の例では $P(1,0)\equiv4$、零位数は 255 である。漸近上界の丸めも有理数で確認する。
 - [check_lower.py](check_lower.py) は 13 個の有理数による下界を検証する。
 - [check_orbit_count.py](check_orbit_count.py) は有限体上で 400 例の列の一次独立性を調べる。
+- [check_gauss_orbit.py](check_gauss_orbit.py) は差商の積と合成の公式、付値とローラン係数、余因子表示で次数を下げる計算を検算する。
+- [check_dyson_refinement.py](check_dyson_refinement.py) は新しい重みの 6 例と 121 組の相殺条件、数値上界の丸めを確認する。
+- [check_cubic.py](check_cubic.py) は区分積分、定数比較、奇数 $h\le501$ での丸めと、有限の 5 例での整係数性を確認する。
+
+[DysonDigits.lean](DysonDigits.lean) は Lean 4.34.1 の `Init` だけを使用する。リポジトリのルートで同版を選んで次を実行できる。
+
+```bash
+lean -DwarningAsError=true FibonacciSeven/DysonDigits.lean
+```
+
+`central_product_unit` は整数商の存在と分母の付値、`central_coefficient_unit` は整数商の存在を仮定する。それらを与える共通因子の構成、解析的評価、共通零点の定理は形式化に含まない。
 
 有限計算は各証明の補助であり、漸近的な主張の根拠は各章の論証にある。第6稿の定義や引用箇所はリポジトリ直下の PDF と ZIP に対応する。
