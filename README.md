@@ -1,5 +1,7 @@
 # Readme
 
+> This fork also includes [Levent Alpöge and collaborators’ Lean proofs](alpoge/README.md) as separate Git submodules. The original OpenAI collection is described below.
+
 This repository contains mathematical manuscripts and supporting proof artifacts produced by an unnamed internal OpenAI model. 
 
 As part of model development, we evaluate our models on open research problems. We expanded these evaluations after performance on our existing mathematical evaluations saturated. Some outputs build upon earlier results produced by the models.

@@ -1,0 +1,6 @@
+[submodule "alpoge/rh-grh"]
+	path = alpoge/rh-grh
+	url = https://github.com/jsmorph/rh.git
+[submodule "alpoge/arithmetic"]
+	path = alpoge/arithmetic
+	url = https://github.com/Deicyde/alpoge-dec14.git
