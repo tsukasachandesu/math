@@ -4,9 +4,35 @@
 
 > [続稿の研究ノート](../FibonacciEight/README.md)では、固定共通因子と動く共通零点の判定、5変数の補助多項式を使う別の十分条件、Lean で検証した補題をまとめた。
 
-**全項の逆数和 $S=\sum_{j\ge1}1/F_j$ の超越性および $\gamma=\inf_e\lambda_e=0$ は未証明である。** $\gamma>0$ の場合に必要な共通零点の位置と長さを絞った。上位係数に関する仮定を外し、両方向の移動を可能にした。別の構成から $\gamma<1.260582$ を得た。三次以下の代数的数による近似にも一様な下界を与える。以下は紙上の証明で、5 進付値に関する一部の補題を Lean で検証した。
+**全項の逆数和 $S=\sum_{j\ge1}1/F_j$ の超越性および $\gamma=\inf_e\lambda_e=0$ は未証明である。** $\gamma>0$ の場合に必要な共通零点の位置と長さを絞った。上位係数に関する仮定を外し、両方向の移動を可能にした。別の構成から $\gamma<1.260582$ を得た。三次以下の代数的数による近似にも一様な下界を与える。以下は紙上の証明で、付値と整除に関する一部の補題を Lean で検証した。
 
-## 今回の結果
+## 追補　全項和の超越性に向けた三つの案
+
+[第8稿](../FibonacciEight/README.md)までの結果を踏まえ、[Alpöge 氏らのソース](../alpoge/)と [OAI の Lean ソース](../lean/)から、差分式、格子の丸め、付値の扱いを取り入れた。以下は別々の判定であり、必要な高さや次数が異なる。
+
+### 1　総次数を 3 に固定する
+
+[剰余類を対にした補助級数](residue_pairs.md)は、二重和の添字を交換して $z=1,-1$ で同時に零になる。これらを加えても、新しい未知の特殊値は増えない。$U=f(z),\ V=f(-z)$ とし、補助級数の各変数と合わせた総次数を 3 に固定する。$z$ の次数は別に $n$ 以下とする。
+
+$S$ が次数 $D$ 以下の代数的数なら、同稿 (1) の剰余類の法を固定したとき、無限に多くの区間 $[N,2N]$ で、全ての $n$ と (2) の全ての解に対して
+
+$$
+ [U^3]P=[V^3]P=0
+$$
+
+が必要になる。したがって任意に大きい $D$ ごとに、十分大きい各区間のどこかで一方を非零にできればよい。
+
+**有理数上では二つの係数多項式を自由に指定できる。** 偶数行と奇数行を分けるとコーシー行列で解け、射影の階数は全ての $n\ge1$ で $2(n+1)$ になる。未解決なのは、整数化後に高さの制限も満たせるかである。同稿 §6 の (8) では二つの格子の共体積の比と、[Babai の丸め](../alpoge/rh-grh/lean/src/ReciprocityTheory/ReducedBases/LatticeReduction.lean)の誤差に分けた。総次数を抑える代わりに変数の数は非常に大きくなる。
+
+### 2　七変数で最高重みを調べる
+
+[六平方・八平方公式](six_squares.md)から、奇数項和 $\eta$ の三乗と四乗に比例する特殊値を持つ二関数を作った。[テータ積の対数微分の差分式](../lean/OAI/NumberTheory/Transcendence/MixedTate/Elliptic/Theta.lean)と同様に微分して移動する。$D$ 固定、$s=\lfloor\sqrt e\rfloor$ で、代数性が強制する係数の消滅範囲は $e^{7/12}$ の規模になる。最高重みが低い場合にも、その部分の単項式を偶奇に分け、空でない組の本数で判定できる。
+
+### 3　移動量の分母が消える周期を使う
+
+[極を通る周期](pole_crt.md)では、[第8稿の合同条件](../FibonacciEight/heights_crt.md)で除いた $u\equiv2\pmod4$ を使う。上位係数に対して原始素因子の冪をそのまま使え、最高次係数が $z=1$ で消えても高さの下界 (10) が残る。単独の整除条件だけで得られる下界の限界も示した。abc の入力は §6 で素数の一乗に絞るときに限って使う。
+
+## 第7稿の結果
 
 | 問題 | 結果 | 証明 |
 |---|---|---|
@@ -92,6 +118,9 @@ python3 check_orbit_count.py
 python3 check_gauss_orbit.py
 python3 check_dyson_refinement.py
 python3 check_cubic.py
+python3 check_residue_pairs.py
+python3 check_six_squares.py
+python3 check_pole_crt.py
 ```
 
 - [check_origin.py](check_origin.py) は有理数行列で 5 例を検算する。同じ長さ 47 の条件でも次数上限 $(10,7)$ では単項式還元が存在せず、$(15,5)$ では $z^{15}$ を得る例を含む。一様定理は十分大きい $W$ に対する主張である。
@@ -101,13 +130,19 @@ python3 check_cubic.py
 - [check_gauss_orbit.py](check_gauss_orbit.py) は差商の積と合成の公式、付値とローラン係数、余因子表示で次数を下げる計算、軌道の長さに関する定数比較を検算する。
 - [check_dyson_refinement.py](check_dyson_refinement.py) は新しい重みの 6 例と 121 組の相殺条件、数値上界の丸めを確認する。
 - [check_cubic.py](check_cubic.py) は区分積分、定数比較、奇数 $h\le501$ での丸めと、有限の 5 例での整係数性を確認する。
+- [check_residue_pairs.py](check_residue_pairs.py) は剰余類 50 組の差分式、三乗係数の 180 通りの有理数上の指定、3 組の定数を確認する。
+- [check_six_squares.py](check_six_squares.py) は $t^{511}$ までの級数、$z^{64}$ までの差分式、625 組の方向と、七変数版の数値例を確認する。
+- [check_pole_crt.py](check_pole_crt.py) は端点 3440 組、補間例 2 個、終結式 624 例を確認する。
 
-[DysonDigits.lean](DysonDigits.lean) は Lean 4.34.1 の `Init` だけを使用する。リポジトリのルートで同版を選んで次を実行できる。
+[DysonDigits.lean](DysonDigits.lean) と [PoleDigits.lean](PoleDigits.lean) は Lean 4.34.1 の `Init` だけを使用する。リポジトリのルートで同版を選んで次を実行できる。
 
 ```bash
 lean -DwarningAsError=true FibonacciSeven/DysonDigits.lean
+lean -DwarningAsError=true FibonacciSeven/PoleDigits.lean
 ```
 
 `central_product_unit` は整数商の存在と分母の付値、`central_coefficient_unit` は整数商の存在を仮定する。それらを与える共通因子の構成、解析的評価、共通零点の定理は形式化に含まない。
+
+追補の [PoleDigits.lean](PoleDigits.lean) は、剰余体での位数などを仮定して一周期内の極の一意性、分母の付値、テイラー展開の中心を移す際の整除を扱う。ガウス付値による係数評価、中国剰余定理への適用、終結式と漸近評価は含まない。
 
 有限計算は各証明の補助であり、漸近的な主張の根拠は各章の論証にある。第6稿の定義や引用箇所はリポジトリ直下の PDF と ZIP に対応する。
