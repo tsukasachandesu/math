@@ -16,7 +16,7 @@ $$
 $$
 
 を満たす。$p$ と $E$ の大小は問わない。最後の条件は
-[係数を指数の剰余類ごとに足す検査](criterion.md#1有限計算で確かめる条件)である。
+[係数を指数の剰余類ごとに足す検査](criterion.md)である。
 
 **条件付き定理**　$\mathcal O$ ならば $S$ は超越数である。
 [GeneralCriterion.lean](GeneralCriterion.lean) の transcendental_of_orbitTest に対応する。
@@ -24,7 +24,7 @@ $\mathcal O$ を満たす多項式の存在は未証明である。
 
 ## 1　剰余体に移せる数
 
-$S$ が代数的と仮定し、[前章第3節](criterion.md#3代数性が強制する厳密な零点)の
+$S$ が代数的と仮定し、[前章第3節](criterion.md)の
 $K,D,D_0$ を選ぶ。$L=D_0$ とし、素数 $p$ の上の素イデアルを一つ固定する。
 その剰余体を $k$、還元を $\rho$ とする。
 $K$ の整数環の元 $b,d$ で $\rho(d)\ne0$ となるものの商 $b/d$ 全体を $R$ と書く。
