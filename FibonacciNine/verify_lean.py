@@ -13,7 +13,7 @@ MODULES = [
     "IntegerBound", "ForcedZero", "GoodPrime", "ResidueGrid",
     "NumberModel", "Reduction", "Criterion", "LocalValues", "Differences",
     "RegularOrbit", "LocalFactorial", "DifferenceDegree", "DifferenceLine",
-    "Progression", "GeneralCriterion",
+    "Progression", "GeneralCriterion", "PoleCount", "NearConstants",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 REPORT = re.compile(
