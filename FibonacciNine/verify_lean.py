@@ -14,6 +14,7 @@ MODULES = [
     "NumberModel", "Reduction", "Criterion", "LocalValues", "Differences",
     "RegularOrbit", "LocalFactorial", "DifferenceDegree", "DifferenceLine",
     "Progression", "GeneralCriterion", "PoleCount", "NearConstants", "ObstructionConstants",
+    "FullLatticeConstants",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 REPORT = re.compile(
