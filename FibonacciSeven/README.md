@@ -59,7 +59,9 @@ $$
 
 でそれぞれ重複度 $p=\lfloor(e+1)\exp(-T)\rfloor$ 以上の零点を持つ。$\beta=\infty$ も含む。従来の $M=\lfloor W/(40Te)\rfloor$ については、$2M+1$ 点に制限すると、有限の $\beta$ がない場合に無限遠の局所環が満たすべき条件をさらに強くできる。[証明と量化の順序](orbit_length.md) を参照されたい。
 
-超越性を直接調べるときは、[同稿の命題 4](orbit_length.md) により、$S$ が次数 $D$ 以下の代数的数ならば $(1,S)$ を通る共通軌道が必要である。この場合は $W$ を変えても同じ最小多項式の $p$ 乗が各移動後の特殊化を割る。こうした共通因子を全ての有限次数で排除する証明は得ていない。
+同稿の命題 4 により、$S$ が次数 $D$ 以下の代数的数ならば $(1,S)$ を通る共通軌道が必要である。$D\ge4,\ T\ge20\sqrt D$ のとき、少なくとも $|i|\le\lfloor W/(De)\rfloor$ で、$W$ を変えても同じ最小多項式の $p$ 乗が各移動後の特殊化を割る。こうした共通因子を全ての有限次数で排除する証明は得ていない。
+
+同稿第4–5節では $z$ 次数を小さくし、高さの上限を緩めた族 $\mathcal P(a)$ も扱う。$a=1/(10\sqrt D),\ T\ge20D^{3/4}$ では共通因子が必要な範囲が少なくとも $|i|\le\lfloor13W/(20e\sqrt D)\rfloor$ となる。$a=2/T$ では $\gamma>0$ から、正負両方向への移動幅の下界 $\lfloor\min(1/10,\sqrt\gamma/5)W/e\rfloor$ を得る。
 
 ## 高次の構成が与える値
 
@@ -94,7 +96,7 @@ python3 check_cubic.py
 - [check_dyson.py](check_dyson.py) は $2\le e\le5$ の 5 例、合計 115 組の相殺条件、整係数性、法 5 の単元、初めて非零となる係数を検査する。$e=5,s=1,m=25$ の例では $P(1,0)\equiv4$、零位数は 255 である。漸近上界の丸めも有理数で確認する。
 - [check_lower.py](check_lower.py) は 13 個の有理数による下界を検証する。
 - [check_orbit_count.py](check_orbit_count.py) は有限体上で 400 例の列の一次独立性を調べる。
-- [check_gauss_orbit.py](check_gauss_orbit.py) は差商の積と合成の公式、付値とローラン係数、余因子表示で次数を下げる計算を検算する。
+- [check_gauss_orbit.py](check_gauss_orbit.py) は差商の積と合成の公式、付値とローラン係数、余因子表示で次数を下げる計算、軌道の長さに関する定数比較を検算する。
 - [check_dyson_refinement.py](check_dyson_refinement.py) は新しい重みの 6 例と 121 組の相殺条件、数値上界の丸めを確認する。
 - [check_cubic.py](check_cubic.py) は区分積分、定数比較、奇数 $h\le501$ での丸めと、有限の 5 例での整係数性を確認する。
 

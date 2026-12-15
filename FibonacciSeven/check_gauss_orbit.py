@@ -1,4 +1,4 @@
-"""gauss_orbit.md (1), (2) と第 5 節の有限検算。Python 3.10 以上、標準ライブラリのみ。
+"""gauss_orbit.md (1), (2) と第 5 節、orbit_length.md の定数の検算。Python 3.10 以上、標準ライブラリのみ。
 
 係数は Q(√5) で厳密に計算する。一般の次数や共通零点の存在は検証しない。
 """
@@ -177,9 +177,32 @@ def check_compression(x, y, v):
     assert all(c == zero or c.twice_v() >= -2*v for c in col1)
 
 
+def check_lengths():
+    """orbit_length.md 第 4–5 節の端点と二次式の厳密な比較。"""
+    f = Fraction
+    # s=1/√D, D≥4 で 0<s≤1/2。両行で DH の定数項は 1/20 以下。
+    h = f(1, 20)
+    a = f(1, 10)
+    u = f(1, 4)  # 1/D の最大値
+    assert h+a+u/2 == f(275, 1000) < (1-2*a-u)**2 == f(3025, 10000)
+    # (D−1)(aδ1+δ1²/2)=(1−u)(1/5+2u) は 0≤u≤1/4 で増加
+    assert 2-f(1, 5)-4*u > 0
+    assert (1-u)*(f(1, 5)+2*u) == f(525, 1000) < (1-2*a)**2-h
+    s = f(1, 2)
+    x = f(13, 20)
+    assert h+a*x+x*x/2 == f(32625, 100000) < (1-(2*a+x)*s)**2 == f(330625, 1000000)
+    x = f(6, 5)
+    # A_av=1−4as+(4a²+ax+x²/2)s² の実数全体での最小値
+    m = 1-(4*a)**2/(4*(4*a*a+a*x+x*x/2))
+    assert h+a*x+x*x/2 == f(89, 100) < m == f(21, 22)
+    assert 3*(a/2+a) == f(9, 20)
+    assert 4/f(9, 20)**2/25 == f(64, 81) < 1
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("最適化を無効にして実行してください。")
+    check_lengths()
     rows = operators(25)
     for a in range(13):
         check_product(rows, a)
@@ -191,4 +214,4 @@ if __name__ == "__main__":
     for x, y in [(6, 11), (6, 6), (-4, 26)]:
         for v in [0, 1, 5]:
             check_compression(x, y, v)
-    print("積の公式 13 例、合成 81 例、E_a y の恒等式と付値 25 例、ローラン係数 125 個、余因子表示の圧縮 9 例を確認")
+    print("積の公式 13 例、合成 81 例、E_a y の恒等式と付値 25 例、ローラン係数 125 個、余因子表示の圧縮 9 例、軌道長の定数比較を確認")
