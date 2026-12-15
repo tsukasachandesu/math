@@ -776,8 +776,9 @@ $$
 * [Lengyel, The order of the Fibonacci and Lucas numbers](https://www.fq.math.ca/Scanned/33-3/lengyel.pdf) の付値公式、および [Sanna, On the l.c.m. of shifted Fibonacci numbers](https://arxiv.org/pdf/2007.13330) の冒頭の最小公倍数の漸近式を用いた。
 * [Henk–Thiel, Restricted Successive Minima](https://arxiv.org/pdf/1302.1407) の問題設定では、避けたいのは $\Lambda\cap(p,W)^M$ に対応する有限指数の部分格子である。本稿は §1 の実転移と整数解の構成を使う。平均の高さだけから指定した合同条件を結論していない。
 * [実転移の定式化](https://github.com/tsukasachandesu/math/blob/61a6b826aa94bc9518218c30bc9f47d88e90db4b/lean/OAI/NumberTheory/Transcendence/Arith/Geometry/Transfer.lean)、[その実装](https://github.com/tsukasachandesu/math/blob/61a6b826aa94bc9518218c30bc9f47d88e90db4b/lean/OAI/NumberTheory/Transcendence/Arith/Geometry/Transference.lean)、[第8稿での距離への適用](https://github.com/tsukasachandesu/math/blob/61a6b826aa94bc9518218c30bc9f47d88e90db4b/FibonacciEight/OrbitTransfer.lean) を参照した。本稿で新たに展開した全体の論証は Lean 未検証である。
-* 原稿が参照する別添スクリプトは収録していない。[check_twelve.py](check_twelve.py) は本文の式から独立に作成した。リポジトリのルートから Python 3.10 以降で次を実行する。標準ライブラリの整数・有理数演算で §2 の表と不等式を再現し、§7 の (43) を小行列式の全列挙と比較する。漸近的な主張や一般の (19)、超越性はこの有限計算の検証範囲に含まれない。
+* [原稿に付属する検算](check_fibonacci_twelve.py) は §2 の整数計算に加え、分母の評価、対数級数の切断、法 5 のピボット選択などを検査する。[check_twelve.py](check_twelve.py) は本文の式から独立に作成した。リポジトリのルートから Python 3.10 以降で次を実行する。標準ライブラリの整数・有理数演算で §2 の表と不等式を再現し、§7 の (43) を小行列式の全列挙と比較する。漸近的な主張や一般の (19)、超越性はこの有限計算の検証範囲に含まれない。
 
 ```sh
 python3 -B FibonacciTwelve/check_twelve.py
+python3 -B FibonacciTwelve/check_fibonacci_twelve.py
 ```

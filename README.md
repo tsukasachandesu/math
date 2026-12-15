@@ -1,6 +1,6 @@
 # Readme
 
-> フィボナッチ数の全項逆数和に関するこのフォークの研究ノートは、[第12稿の合同判定](FibonacciTwelve/README.md) と [第13稿の商格子の高さ評価](FibonacciThirteen/README.md) を参照してください。超越性の証明は未完です。
+> フィボナッチ数の全項逆数和に関する研究ノートは、[第12稿の合同判定](FibonacciTwelve/README.md)、[第13稿の商格子](FibonacciThirteen/README.md)、[第14稿の双対距離](FibonacciFourteen/README.md)、[第15稿の条件 (85)](FibonacciFifteen/README.md)、[第16稿の法 5 の階数と同値条件](FibonacciSixteen/README.md) を参照してください。(85) の所定の量化での成立と全項和の超越性は未証明です。
 
 > This fork also includes [Levent Alpöge and collaborators’ Lean proofs](alpoge/README.md) as source files under `alpoge/`. The original OpenAI collection is described below.
 
