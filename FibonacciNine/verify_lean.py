@@ -7,7 +7,12 @@ import subprocess
 from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
-MODULES = ["LogDerivative", "Reciprocal", "QuadraticLattice", "Exclusion"]
+MODULES = [
+    "LogDerivative", "Reciprocal", "QuadraticLattice", "Exclusion",
+    "WeightedSeries", "EulerBounds", "OrbitValues", "Auxiliary",
+    "IntegerBound", "ForcedZero", "GoodPrime", "ResidueGrid",
+    "NumberModel", "Reduction", "Criterion",
+]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 REPORT = re.compile(
     r"^'([^']+)' (?:depends on axioms: \[([^\]]*)\]|does not depend on any axioms)$",
