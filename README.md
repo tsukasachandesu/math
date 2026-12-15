@@ -1,5 +1,7 @@
 # Readme
 
+> フィボナッチ数の全項逆数和に関するこのフォークの研究ノートは、[第12稿の合同判定](FibonacciTwelve/README.md) と [第13稿の商格子の高さ評価](FibonacciThirteen/README.md) を参照してください。超越性の証明は未完です。
+
 > This fork also includes [Levent Alpöge and collaborators’ Lean proofs](alpoge/README.md) as source files under `alpoge/`. The original OpenAI collection is described below.
 
 This repository contains mathematical manuscripts and supporting proof artifacts produced by an unnamed internal OpenAI model. 
