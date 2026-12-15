@@ -55,10 +55,8 @@ lemma line (P : Aux) (x y w : L) (hw : w ≠ 0) (he : P.e < p)
   simpa [Nat.lt_succ_of_le hj] using hh
 
 /-- All powers on the orbit are used, so the condition is weaker than testing at x=1. -/
-theorem grid (P : Aux) {u : ℕ} (hu : 0 < u) {z : L} (hz : IsPrimitiveRoot z u)
-    (he : P.e < p) (v : Fin u → L) (w : L) (hw : w ≠ 0)
-    (h : ∀ l : Fin u, ∀ k : Fin (P.e+1),
-      P.eval (z ^ l.val) (v l - ((k.val:L) + 1) * w) = 0) :
+theorem grid_coeff (P : Aux) {u : ℕ} (hu : 0 < u) {z : L} (hz : IsPrimitiveRoot z u)
+    (h : ∀ l : Fin u, ∀ j ≤ P.e, (∑ i ∈ range (P.n+1), (P.c i j : L) * (z ^ l.val) ^ i) = 0) :
     ¬P.survives p u := by
   rintro ⟨j, hj, k, -, hk⟩
   let G : L[X] := ∑ i ∈ range (P.n+1), C (P.c i j : L) * Polynomial.X ^ (i % u)
@@ -73,7 +71,7 @@ theorem grid (P : Aux) {u : ℕ} (hu : 0 < u) {z : L} (hz : IsPrimitiveRoot z u)
         congr 1
         rw [hz.eq_orderOf, pow_mod_orderOf]
       simp only [G, eval_finsetSum, eval_mul, eval_C, eval_pow, eval_X, hp]
-      exact P.line _ (v l) w hw he (h l) j hj
+      exact h l j hj
     · rw [Fintype.card_fin]
       have ht : G.natDegree ≤ u - 1 := natDegree_sum_le_of_forall_le _ _ fun i _ =>
         (natDegree_C_mul_X_pow_le _ _).trans (Nat.le_sub_one_of_lt (Nat.mod_lt i hu))
@@ -83,9 +81,17 @@ theorem grid (P : Aux) {u : ℕ} (hu : 0 < u) {z : L} (hz : IsPrimitiveRoot z u)
   have hh := congrArg (fun g : L[X] => g.coeff k) hg
   simpa [G, finsetSum_coeff, coeff_C_mul_X_pow, folded, eq_comm] using hh
 
+theorem grid (P : Aux) {u : ℕ} (hu : 0 < u) {z : L} (hz : IsPrimitiveRoot z u)
+    (he : P.e < p) (v : Fin u → L) (w : L) (hw : w ≠ 0)
+    (h : ∀ l : Fin u, ∀ k : Fin (P.e+1),
+      P.eval (z ^ l.val) (v l - ((k.val:L) + 1) * w) = 0) :
+    ¬P.survives p u := by
+  exact P.grid_coeff hu hz fun l j hj => P.line _ (v l) w hw he (h l) j hj
+
 end Aux
 
 #print axioms Aux.line
+#print axioms Aux.grid_coeff
 #print axioms Aux.grid
 
 end FibonacciNine

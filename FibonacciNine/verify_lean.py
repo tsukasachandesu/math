@@ -11,7 +11,9 @@ MODULES = [
     "LogDerivative", "Reciprocal", "QuadraticLattice", "Exclusion",
     "WeightedSeries", "EulerBounds", "OrbitValues", "Auxiliary",
     "IntegerBound", "ForcedZero", "GoodPrime", "ResidueGrid",
-    "NumberModel", "Reduction", "Criterion",
+    "NumberModel", "Reduction", "Criterion", "LocalValues", "Differences",
+    "RegularOrbit", "LocalFactorial", "DifferenceDegree", "DifferenceLine",
+    "Progression", "GeneralCriterion",
 ]
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 REPORT = re.compile(

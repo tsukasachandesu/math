@@ -23,12 +23,12 @@ namespace Model
 
 variable (M : Model) {L : Type*} [Field L] (ρ : 𝓞 M.K →+* L)
 
-private def z := -(M.a^2)
+def z := -(M.a^2)
 
-private lemma z_place : realPlace M.σ M.z = q := by
+lemma z_place : realPlace M.σ M.z = q := by
   rw [z, map_neg, map_pow, a_val, q]
 
-private lemma samples {u : ℕ} (hz : IsPrimitiveRoot (ρ M.z) u)
+lemma samples {u : ℕ} (hz : IsPrimitiveRoot (ρ M.z) u)
     (ha : (ρ M.a) ^ u ≠ 1) (hd : (M.D:L) ≠ 0) (m : ℕ) :
     ∃ y d : 𝓞 M.K, realPlace M.σ y = f (q ^ m) * realPlace M.σ d ∧ ρ d ≠ 0 ∧
       ρ y = (ρ M.s / M.D - shift (ρ M.a) (ρ M.z) m) * ρ d := by
@@ -68,7 +68,7 @@ private lemma orbit_zero {u : ℕ} (hz : IsPrimitiveRoot (ρ M.z) u)
   rw [P.map_applyH, map_zero, map_pow, hh, P.homogenize] at he
   exact (mul_eq_zero.mp he).resolve_right (pow_ne_zero _ hd')
 
-private lemma translate {u : ℕ} (hz : IsPrimitiveRoot (ρ M.z) u) (l k : ℕ) :
+lemma translate {u : ℕ} (hz : IsPrimitiveRoot (ρ M.z) u) (l k : ℕ) :
     shift (ρ M.a) (ρ M.z) ((k+1)*u+l) =
     ((k:L)+1) * shift (ρ M.a) (ρ M.z) u + shift (ρ M.a) (ρ M.z) l := by
   have he (i : ℕ) : ρ M.z ^ ((k+1)*u+i) = ρ M.z ^ i := by
