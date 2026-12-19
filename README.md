@@ -1,5 +1,7 @@
 # Readme
 
+> [指数関数と正接の準周期連分数（MathOverflow 118128）](MO118128/README.md) は、$e^r$ が準周期的となる条件と、一次分数変換で現れる定数ブロックの長さを扱う未査読の研究ノートです。
+
 > フィボナッチ数の全項逆数和に関する研究ノートは、[第12稿の合同判定](FibonacciTwelve/README.md)、[第13稿の商格子](FibonacciThirteen/README.md)、[第14稿の双対距離](FibonacciFourteen/README.md)、[第15稿の条件 (85)](FibonacciFifteen/README.md)、[第16稿の法 5 の階数と同値条件](FibonacciSixteen/README.md) を参照してください。(85) の所定の量化での成立と全項和の超越性は未証明です。
 
 > This fork also includes [Levent Alpöge and collaborators’ Lean proofs](alpoge/README.md) as source files under `alpoge/`. The original OpenAI collection is described below.
